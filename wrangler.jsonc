@@ -23,8 +23,7 @@
     "production": {
       "name": "makerspace-display",
       "workers_dev": true,
-      // Uncomment at the switch (replaces the Vercel DNS record for makerspace.on.tires):
-      // "routes": [{ "pattern": "makerspace.on.tires", "custom_domain": true }],
+      "routes": [{ "pattern": "makerspace.on.tires", "custom_domain": true }],
       "vars": {
         "CALENDAR_ID": "1155c68c0f34daaf8376a26a85082e0d1d1f7b2d7c91f9be70979b5b58ede7cf@group.calendar.google.com"
       }
