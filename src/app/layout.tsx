@@ -35,7 +35,8 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <ChakraUIProvider>
           {children}
-          <Analytics />
+          {/* Vercel Web Analytics only works on Vercel; skipped on Cloudflare. */}
+          {process.env.VERCEL ? <Analytics /> : null}
         </ChakraUIProvider>
       </body>
     </html>

@@ -38,6 +38,11 @@ export class GoogleCalendarFetcher {
 
   // Fetch events for a specific date range
   async fetchEvents(startDate: Date, endDate: Date): Promise<ProcessedEvent[]> {
+    // On Cloudflare Workers the env is filled in per request, so read it again
+    // if it was empty when this module first loaded.
+    if (!this.calendarId) {
+      this.calendarId = process.env.CALENDAR_ID ?? '';
+    }
     if (!this.calendarId) {
       return Promise.reject(new Error('Google Calendar ID is not configured.'));
     }
