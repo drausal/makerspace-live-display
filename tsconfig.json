@@ -42,6 +42,11 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "__tests__",
+    "scripts",
+    ".open-next",
+    "jest.setup.js",
+    "jest.config.js"
   ]
 }
